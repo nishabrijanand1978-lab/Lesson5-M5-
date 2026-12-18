@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>School Event Data Viewer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #e8d9ff, #fbd5e5);
+            color: #35204f;
+            text-align: center;
+        }
+
+        .event-card {
+            width: 520px;
+            background-color: #ffffff;
+            border: 3px solid #8052b8;
+            border-radius: 18px;
+            margin: 40px auto;
+            padding: 25px;
+            box-shadow: 0 0 18px #c4a5e8;
+        }
+
+        h1 {
+            color: #7135a5;
+        }
+
+        h2 {
+            color: #8a4eb5;
+        }
+
+        button {
+            background-color: #8052b8;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #572c85;
+        }
+
+        .info-box {
+            background-color: #f7efff;
+            border: 2px dashed #b58bdc;
+            border-radius: 12px;
+            margin-top: 18px;
+            padding: 15px;
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        #loadingStatus {
+            color: #21845b;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        #eventInformation {
+            color: #493064;
+        }
+
+        #jsonData {
+            color: #a13f79;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="event-card">
+
+        <h1>🎨 The Grand Creative Carnival 🎉</h1>
+
+        <p>
+            Welcome to our school carnival! Click below to discover the event details using JSON and asynchronous
+            JavaScript.
+        </p>
+
+        <button onclick="loadEvent()">Explore Event Details</button>
+
+        <div class="info-box">
+            <h2>⏳ Event Loading Status</h2>
+            <p id="loadingStatus">Your carnival information is waiting to be loaded!</p>
+        </div>
+
+        <div class="info-box">
+            <h2>🎊 Carnival Information</h2>
+            <p id="eventInformation">Your event details will appear here!</p>
+        </div>
+
+        <div class="info-box">
+            <h2>💻 JSON Data Display</h2>
+            <p id="jsonData">Your JSON data will appear here!</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Callback Function
+        function showLoadingMessage(message) {
+            document.getElementById("loadingStatus").innerHTML = message;
+        }
+
+        // Promise in JavaScript
+        function fetchEventData(callback) {
+
+            callback("Loading carnival details... Please wait! 🎨");
+
+            return new Promise(function (resolve) {
+
+                // Asynchronous JavaScript using setTimeout()
+                setTimeout(function () {
+
+                    // JavaScript Object containing event details
+                    let carnivalEvent = {
+                        eventName: "The Grand Creative Carnival",
+                        date: "20 December 2026",
+                        time: "9:30 AM",
+                        venue: "School Activity Centre",
+                        coordinator: "Ms. Akshita Anand",
+                        participants: 150,
+                        isRegistrationOpen: true
+                    };
+
+                    resolve(carnivalEvent);
+
+                }, 2000);
+            });
+        }
+
+        async function loadEvent() {
+
+            let eventDetails = await fetchEventData(showLoadingMessage);
+
+            document.getElementById("loadingStatus").innerHTML =
+                "Carnival details loaded successfully! 🎉";
+
+            let jsonText = JSON.stringify(eventDetails);
+
+            let parsedEvent = JSON.parse(jsonText);
+
+            let eventMessage = "";
+
+            eventMessage = eventMessage + "Event Name: " + parsedEvent.eventName + "<br>";
+            eventMessage = eventMessage + "Date: " + parsedEvent.date + "<br>";
+            eventMessage = eventMessage + "Time: " + parsedEvent.time + "<br>";
+            eventMessage = eventMessage + "Venue: " + parsedEvent.venue + "<br>";
+            eventMessage = eventMessage + "Coordinator: " + parsedEvent.coordinator + "<br>";
+            eventMessage = eventMessage + "Participants: " + parsedEvent.participants + "<br>";
+
+            if (parsedEvent.isRegistrationOpen === true) {
+                eventMessage = eventMessage + "Registration Status: Open 🎟️";
+            }
+            else {
+                eventMessage = eventMessage + "Registration Status: Closed";
+            }
+
+            document.getElementById("eventInformation").innerHTML = eventMessage;
+
+            document.getElementById("jsonData").innerHTML = jsonText;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
